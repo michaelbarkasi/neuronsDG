@@ -385,7 +385,7 @@ VectorXd empirical_corr_lagged(
     MatrixXd TS_cmp_padded;
     if (n_cmp < n_ref + max_lag) {
       TS_cmp_padded = MatrixXd::Zero(n_ref + max_lag, N_trial);
-      TS_cmp_padded(seq(0, n_cmp - 1), Eigen::all) = TS_cmp;
+      TS_cmp_padded(seq(0, n_cmp - 1), Eigen::indexing::all) = TS_cmp;
     } else {
       TS_cmp_padded = TS_cmp; 
     }
@@ -396,7 +396,7 @@ VectorXd empirical_corr_lagged(
     
     // Compute correlation for all possible lags
     for (int lag = 0; lag < max_lag; lag++) {
-      MatrixXd TS_cmp_shifted = TS_cmp_padded(seq(0 + lag, n_ref + lag - 1), Eigen::all);
+      MatrixXd TS_cmp_shifted = TS_cmp_padded(seq(0 + lag, n_ref + lag - 1), Eigen::indexing::all);
       lagged_corr(lag) = empirical_corr_multisample(TS_ref, TS_cmp_shifted, use_raw);
     }
     
@@ -425,8 +425,8 @@ VectorXd empirical_corr_lagged_raw(
     for (int lag = 0; lag < max_lag; lag++) {
       
       // Shift and cut
-      MatrixXd TS2_shifted = TS2(seq(0 + lag, max_lag), Eigen::all);
-      MatrixXd TS1_cut = TS1(seq(0, max_lag - lag), Eigen::all);
+      MatrixXd TS2_shifted = TS2(seq(0 + lag, max_lag), Eigen::indexing::all);
+      MatrixXd TS1_cut = TS1(seq(0, max_lag - lag), Eigen::indexing::all);
       
       // Sum over trials
       for (int n = 0; n < N_trial; n++) {
@@ -1201,7 +1201,7 @@ VectorXd neuron::compute_crosscorrelation(
       
       // Subset data to current lag step
       int ref_end = lag_step + max_lag_bin - 1;
-      MatrixXd binned_data_ref_cut = binned_data_ref(seq(lag_step, ref_end), Eigen::all);
+      MatrixXd binned_data_ref_cut = binned_data_ref(seq(lag_step, ref_end), Eigen::indexing::all);
       // Comparison data should be longer, as it is shifted by max_lag_bin.
       // Clamp to the last valid row index (trial_length_comp_bin - 1): binned_data_comp
       // has trial_length_comp_bin rows, so trial_length_comp_bin itself is one past the
@@ -1210,7 +1210,7 @@ VectorXd neuron::compute_crosscorrelation(
       // safe and doesn't lose any real data -- it previously caused a heap-buffer-overflow
       // read whenever this lag step's ideal window ran past the end of the comparison data.
       int comp_end = std::min(ref_end + max_lag_bin, trial_length_comp_bin - 1);
-      MatrixXd binned_data_comp_cut = binned_data_comp(seq(lag_step, comp_end), Eigen::all);
+      MatrixXd binned_data_comp_cut = binned_data_comp(seq(lag_step, comp_end), Eigen::indexing::all);
       // Find lagged correlation for this step
       VectorXd step_crosscorr = empirical_corr_lagged(binned_data_ref_cut, binned_data_comp_cut, max_lag_bin, use_raw);
       

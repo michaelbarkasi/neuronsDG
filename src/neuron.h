@@ -7,7 +7,6 @@
 // [[Rcpp::depends(BH)]]
 // [[Rcpp::depends(RcppEigen)]]
 // [[Rcpp::depends(nloptr)]]
-#include <Rcpp.h>
 #include <RcppEigen.h>
 #include <nloptrAPI.h>  // L-BFGS, via nloptr's bundled NLopt -- plain C API only: nloptrAPI.h
                         // proxies each call through R's CCallable registry
