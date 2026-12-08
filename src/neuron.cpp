@@ -425,8 +425,8 @@ VectorXd empirical_corr_lagged_raw(
     for (int lag = 0; lag < max_lag; lag++) {
       
       // Shift and cut
-      MatrixXd TS2_shifted = TS2(seq(0 + lag, max_lag), Eigen::indexing::all);
-      MatrixXd TS1_cut = TS1(seq(0, max_lag - lag), Eigen::indexing::all);
+      MatrixXd TS2_shifted = TS2(seq(lag, max_lag - 1), Eigen::indexing::all);
+      MatrixXd TS1_cut = TS1(seq(0, max_lag - lag - 1), Eigen::indexing::all);
       
       // Sum over trials
       for (int n = 0; n < N_trial; n++) {
