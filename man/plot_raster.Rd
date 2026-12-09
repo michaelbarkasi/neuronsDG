@@ -4,7 +4,12 @@
 \alias{plot_raster}
 \title{Plot spike raster of a neuron}
 \usage{
-plot_raster(nrn, plot_title = "Spike raster", zero_as_onset = TRUE, return_plot = FALSE)
+plot_raster(
+  nrn,
+  plot_title = "Spike raster",
+  zero_as_onset = TRUE,
+  return_plot = FALSE
+)
 }
 \arguments{
 \item{nrn}{Neuron object for which to plot spike raster.}

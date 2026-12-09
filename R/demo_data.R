@@ -61,6 +61,11 @@ download_demo_asset <- function(filename) {
 #'   \code{NULL} if the data could not be downloaded (e.g. no internet
 #'   access), with a warning explaining why.
 #' @export
+#' @examples
+#' \dontrun{
+#' kilo4_path <- get_kilo4demo_data()
+#' list.files(kilo4_path)
+#' }
 get_kilo4demo_data <- function() {
   cache_dir <- demo_cache_dir()
   target_dir <- file.path(cache_dir, "kilo4demo")
@@ -95,6 +100,11 @@ get_kilo4demo_data <- function() {
 #'   file), or \code{NULL} if the data could not be downloaded (e.g. no
 #'   internet access), with a warning explaining why.
 #' @export
+#' @examples
+#' \dontrun{
+#' crosscorr_raster <- get_cross_corr_demo_data()
+#' head(crosscorr_raster)
+#' }
 get_cross_corr_demo_data <- function() {
   gz_path <- download_demo_asset("cross_corr_demo_data.csv.gz")
   if (is.null(gz_path)) {
@@ -122,6 +132,11 @@ get_cross_corr_demo_data <- function() {
 #'   file), or \code{NULL} if the data could not be downloaded (e.g. no
 #'   internet access), with a warning explaining why.
 #' @export
+#' @examples
+#' \dontrun{
+#' spike_rasters <- get_spike_rasters_2022_data()
+#' head(spike_rasters)
+#' }
 get_spike_rasters_2022_data <- function() {
   gz_path <- download_demo_asset("spike_rasters_2022data.csv.gz")
   if (is.null(gz_path)) {

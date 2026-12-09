@@ -74,8 +74,11 @@ new_neuron_wrapper <- function(ptr) {
 #' @param unit_data Unit of data for spike raster or other recording data, e.g. "mV", "spike", etc. (default: "mV").
 #' @param t_per_bin Time (in above units) per bin, e.g., 1 ms per bin (default: 10.0).
 #' @param sample_rate Sample rate (in above units), e.g., 1e4 Hz (default: 1e4).
-#' @return A new neuron object.
+#' @return A new neuron object (class \code{"neuron"}; see \code{\link{print.neuron}}, \code{\link{summary.neuron}}, and \code{\link{plot.neuron}} for its methods).
 #' @export
+#' @examples
+#' nrn <- new.neuron(id_num = 1, recording_name = "demo")
+#' print(nrn)
 new.neuron <- function(
     id_num = 0, 
     recording_name = "not_provided", 
@@ -111,8 +114,16 @@ new.neuron <- function(
 #' @param max_displacement Max displacement of trial center in milliseconds (default: 1e9, i.e., "infinity").
 #' @param sample_rt Sample rate in the default unit for neuron objects, Hz (default: 1e4).
 #' @param time_cutoff Maximum time (in ms) to include spikes; spikes occurring after this time will be excluded (default: Inf).
-#' @return A list of neuron objects, one per unique cell in the raster data.
+#' @return A list of neuron objects (class \code{"neuron"}; see \code{\link{print.neuron}}, \code{\link{summary.neuron}}, and \code{\link{plot.neuron}}), one per unique cell in the raster data.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 2, 2, 2, 2),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 1, 1, 1, 1)
+#' )
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#' names(neurons)
 load.rasters.as.neurons <- function(
     raster_df,
     bin_size = 10.0, 
@@ -205,6 +216,14 @@ load.rasters.as.neurons <- function(
 #' @param nrn A neuron object.
 #' @return A numeric matrix of trial data, rows as time bins and columns as trials.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' fetch.trial.data(nrn)
 fetch.trial.data <- function(nrn) {
   .neuron_ptr(nrn)$fetch_trial_data_R()
 }
@@ -219,6 +238,15 @@ fetch.trial.data <- function(nrn) {
 #'   (e.g. from \code{\link{fetch.trial.data}}).
 #' @return \code{nrn}, invisibly. Modifies \code{nrn} in place.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' nrn_copy <- new.neuron(t_per_bin = fetch.id.data(nrn)$t_per_bin)
+#' load.trial.data(nrn_copy, fetch.trial.data(nrn))
 load.trial.data <- function(nrn, trial_data) {
   .neuron_ptr(nrn)$load_trial_data_R(trial_data)
   invisible(nrn)
@@ -230,6 +258,14 @@ load.trial.data <- function(nrn, trial_data) {
 #' @return A numeric matrix giving the neuron's spike raster (assumes it has already been
 #'   loaded).
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' fetch.spike.raster(nrn)
 fetch.spike.raster <- function(nrn) {
   .neuron_ptr(nrn)$fetch_spike_raster_R()
 }
@@ -240,6 +276,15 @@ fetch.spike.raster <- function(nrn) {
 #' @return A numeric vector of autocorrelation values by lag (assumes autocorrelation has
 #'   already been computed with \code{\link{compute.autocorr}}).
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fetch.autocorr(nrn)
 fetch.autocorr <- function(nrn) {
   .neuron_ptr(nrn)$fetch_autocorr_R()
 }
@@ -250,6 +295,19 @@ fetch.autocorr <- function(nrn) {
 #' @return A named numeric vector with elements \code{A}, \code{tau}, and \code{bias_term}
 #'   (assumes a fit has already been run with \code{\link{fit.edf.autocorr}}).
 #' @export
+#' @examples
+#' # Synthetic spikes: 20 one-second trials in 10 ms bins, with spiking probability
+#' # following a slowly varying AR(1) drive (autocorrelation time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:20, function(trial) {
+#'   drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'   p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'   data.frame(cell = 1, time_in_ms = 10 * which(stats::runif(100) < p_spike), trial = trial)
+#' }))
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fit.edf.autocorr(nrn)
+#' fetch.edf.parameters(nrn)
 fetch.edf.parameters <- function(nrn) {
   .neuron_ptr(nrn)$fetch_EDF_parameters()
 }
@@ -261,6 +319,9 @@ fetch.edf.parameters <- function(nrn) {
 #'   type, genotype, sex, hemisphere, region, age, whether simulated, units, bin size, and
 #'   sample rate).
 #' @export
+#' @examples
+#' nrn <- new.neuron(id_num = 1, recording_name = "demo_recording", genotype = "WT")
+#' fetch.id.data(nrn)
 fetch.id.data <- function(nrn) {
   .neuron_ptr(nrn)$fetch_id_data()
 }
@@ -271,6 +332,14 @@ fetch.id.data <- function(nrn) {
 #' @return A named numeric vector with elements \code{lambda} (mean spike rate per raw time
 #'   unit) and \code{lambda_bin} (mean spike rate per bin).
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' fetch.lambda(nrn)
 fetch.lambda <- function(nrn) {
   .neuron_ptr(nrn)$fetch_lambda()
 }
@@ -292,6 +361,14 @@ fetch.lambda <- function(nrn) {
 #' @param verbose Logical indicating whether to print progress information (default: FALSE).
 #' @return A numeric vector of cross-correlation values at lags from zero to \code{max_lag}.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 2, 2, 2, 2),
+#'   time_in_ms = c(10, 20, 30, 40, 12, 22, 32, 42),
+#'   trial      = c(1, 1, 1, 1, 1, 1, 1, 1)
+#' )
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 1)
+#' compute.crosscorr(neurons[["neuron_1"]], neurons[["neuron_2"]], max_lag = 5)
 compute.crosscorr <- function(
     nrn,
     nrn_compare,
@@ -350,6 +427,19 @@ make.plot.title <- function(
 #' @param return_plot Logical indicating whether to return the ggplot object (TRUE) or print it (FALSE) (default: FALSE).
 #' @return A ggplot object showing the estimated and fitted autocorrelation.
 #' @export
+#' @examples
+#' # Synthetic spikes: 20 one-second trials in 10 ms bins, with spiking probability
+#' # following a slowly varying AR(1) drive (autocorrelation time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:20, function(trial) {
+#'   drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'   p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'   data.frame(cell = 1, time_in_ms = 10 * which(stats::runif(100) < p_spike), trial = trial)
+#' }))
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fit.edf.autocorr(nrn)
+#' plot_autocorrelation(nrn)
 plot_autocorrelation <- function(
     nrn,
     plot_title = "Est. autocorr",
@@ -422,6 +512,14 @@ plot_autocorrelation <- function(
 #' @param return_plot Logical indicating whether to return the ggplot object (TRUE) or print it (FALSE) (default: FALSE).
 #' @return A ggplot object showing the spike raster.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' plot_raster(nrn)
 plot_raster <- function(
     nrn,
     plot_title = "Spike raster",
@@ -482,10 +580,20 @@ plot_raster <- function(
 
 #' Print a neuron object
 #'
+#' Terse console summary of a neuron object (class \code{"neuron"}, as created by \code{\link{new.neuron}}/\code{\link{load.rasters.as.neurons}}): its identifying metadata, whether trial data has been loaded, and whether autocorrelation has been computed. A neuron object is a plain S3 wrapper around the package's internal C++ representation, so auto-printing it at the console (typing it by itself, rather than calling \code{print()} explicitly) already goes through ordinary S3 dispatch to this method, with no special handling needed.
+#'
 #' @param x A neuron object.
 #' @param ... Unused; present for S3 consistency.
 #' @return \code{x}, invisibly.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' print(nrn) # or just: nrn
 print.neuron <- function(x, ...) {
 
     id_data <- fetch.id.data(x)
@@ -514,10 +622,20 @@ print.neuron <- function(x, ...) {
 
 #' Summarize a neuron object
 #'
+#' Builds a fuller summary of a neuron object (class \code{"neuron"}, as created by \code{\link{new.neuron}}/\code{\link{load.rasters.as.neurons}}) than \code{\link{print.neuron}} gives: identifying metadata, whether trial data is loaded (and, if so, its mean spike rate), whether autocorrelation has been computed, and whether an exponential-decay fit (and its parameters) is available.
+#'
 #' @param object A neuron object.
 #' @param ... Unused; present for S3 consistency.
-#' @return A \code{summary.neuron} object, printed by its own \code{print} method.
+#' @return A \code{summary.neuron} object, printed by its own \code{\link{print.summary.neuron}} method.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' summary(nrn)
 summary.neuron <- function(object, ...) {
 
     id_data <- fetch.id.data(object)
@@ -540,10 +658,20 @@ summary.neuron <- function(object, ...) {
 
 #' Print a neuron summary
 #'
-#' @param x A \code{summary.neuron} object, from \code{summary.neuron}.
+#' Formats a \code{summary.neuron} object (as returned by \code{\link{summary.neuron}}) for console display.
+#'
+#' @param x A \code{summary.neuron} object, from \code{\link{summary.neuron}}.
 #' @param ... Unused; present for S3 consistency.
 #' @return \code{x}, invisibly.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' print(summary(nrn)) # print() dispatches to print.summary.neuron() automatically
 print.summary.neuron <- function(x, ...) {
 
     id_data <- x$id_data
@@ -577,13 +705,28 @@ print.summary.neuron <- function(x, ...) {
 
 #' Plot a neuron object
 #'
-#' Default \code{plot} method for neuron objects. Dispatches to \code{\link{plot_raster}} or \code{\link{plot_autocorrelation}} depending on \code{type}; defaults to the raster view.
+#' Default \code{plot} method for neuron objects (class \code{"neuron"}, as created by \code{\link{new.neuron}}/\code{\link{load.rasters.as.neurons}}). Dispatches to \code{\link{plot_raster}} or \code{\link{plot_autocorrelation}} depending on \code{type}, defaulting to the raster view.
 #'
 #' @param x A neuron object.
 #' @param type One of "raster" (default) or "autocorrelation", specifying which view of the neuron to plot.
 #' @param ... Additional arguments passed on to \code{\link{plot_raster}} or \code{\link{plot_autocorrelation}}.
 #' @return Whatever \code{\link{plot_raster}}/\code{\link{plot_autocorrelation}} returns (a ggplot object if \code{return_plot = TRUE}, otherwise \code{NULL}, invisibly).
 #' @export
+#' @examples
+#' # Synthetic spikes: 20 one-second trials in 10 ms bins, with spiking probability
+#' # following a slowly varying AR(1) drive (autocorrelation time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:20, function(trial) {
+#'   drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'   p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'   data.frame(cell = 1, time_in_ms = 10 * which(stats::runif(100) < p_spike), trial = trial)
+#' }))
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fit.edf.autocorr(nrn)
+#'
+#' plot(nrn) # raster view (the default)
+#' plot(nrn, type = "autocorrelation")
 plot.neuron <- function(x, type = c("raster", "autocorrelation"), ...) {
     type <- match.arg(type)
     if (type == "raster") {
@@ -595,11 +738,26 @@ plot.neuron <- function(x, type = c("raster", "autocorrelation"), ...) {
 
 #' Helper function for testing assumption of autocorrelation processing
 #'
-#' The approach we're using is valid if autocorr (red lines) is below mean firing rate (blue line). If so, then the equation we're using to convert spiking autocorr to guassian sigma should work. Thin wrapper around \code{plot.neuronsDG_autocorr_table}, which does the actual plotting.
+#' The approach we're using is valid if autocorr (red lines) is below mean firing rate (blue line). If so, then the equation we're using to convert spiking autocorr to guassian sigma should work. Thin wrapper around \code{\link{plot.neuronsDG_autocorr_table}}, which does the actual plotting.
 #'
 #' @param autocor_results Data frame of autocorrelation results from the \code{process.autocorr} function.
 #' @return Nothing; this function produces a base-R plot for visual inspection.
 #' @export
+#' @examples
+#' # Synthetic spikes for two cells: 20 one-second trials each in 10 ms bins, with
+#' # spiking probability following a slowly varying AR(1) drive (time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:2, function(cell) {
+#'   do.call(rbind, lapply(1:20, function(trial) {
+#'     drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'     p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'     spikes <- 10 * which(stats::runif(100) < p_spike)
+#'     data.frame(cell = cell, time_in_ms = spikes, trial = trial)
+#'   }))
+#' }))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#' batch <- process.autocorr(neurons)
+#' test.sigma.assumption(batch)
 test.sigma.assumption <- function(
     autocor_results
   ) {
@@ -617,6 +775,21 @@ test.sigma.assumption <- function(
 #' @param ... Unused; present for S3 consistency.
 #' @return \code{x}, invisibly. Produces a base-R plot as a side effect.
 #' @export
+#' @examples
+#' # Synthetic spikes for two cells: 20 one-second trials each in 10 ms bins, with
+#' # spiking probability following a slowly varying AR(1) drive (time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:2, function(cell) {
+#'   do.call(rbind, lapply(1:20, function(trial) {
+#'     drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'     p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'     spikes <- 10 * which(stats::runif(100) < p_spike)
+#'     data.frame(cell = cell, time_in_ms = spikes, trial = trial)
+#'   }))
+#' }))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#' batch <- process.autocorr(neurons)
+#' plot(batch)
 plot.neuronsDG_autocorr_table <- function(x, ...) {
 
     x <- x[order(x$lambda_bin),]
@@ -657,8 +830,22 @@ plot.neuronsDG_autocorr_table <- function(x, ...) {
 #' @param print_plots Logical indicating whether to print autocorrelation plots for each neuron (default: FALSE).
 #' @param plot_time_cutoff Maximum lag (in bins) to display on the x-axis of plots (default: Inf).
 #' @param use_raw Logical indicating whether to use raw autocorrelation (true) or standard centered and normalized correlation (false) (default: TRUE).
-#' @return A data frame with one row per neuron and columns for lambda (mean spike rate per ms and per bin), amplitude (A), time constant (tau), bias term, first autocorrelation value, maximum autocorrelation value, mean autocorrelation value, and minimum autocorrelation value.
+#' @return A \code{neuronsDG_autocorr_table} object: a data frame with one row per neuron and columns for lambda (mean spike rate per ms and per bin), amplitude (A), time constant (tau), bias term, first autocorrelation value, maximum autocorrelation value, mean autocorrelation value, and minimum autocorrelation value. See \code{\link{plot.neuronsDG_autocorr_table}}.
 #' @export
+#' @examples
+#' # Synthetic spikes for two cells: 20 one-second trials each in 10 ms bins, with
+#' # spiking probability following a slowly varying AR(1) drive (time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:2, function(cell) {
+#'   do.call(rbind, lapply(1:20, function(trial) {
+#'     drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'     p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'     spikes <- 10 * which(stats::runif(100) < p_spike)
+#'     data.frame(cell = cell, time_in_ms = spikes, trial = trial)
+#'   }))
+#' }))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#' process.autocorr(neurons)
 process.autocorr <- function(
     neuron_list,
     bin_count_action = "sum", 
@@ -786,8 +973,28 @@ process.autocorr <- function(
 #' @param max_evals Maximum number of evaluations for fitting exponential decay function (default: 500).
 #' @param use_raw Logical indicating whether to use raw autocorrelation (true) or standard centered and normalized correlation (false) (default: TRUE).
 #' @param seed Integer seed for the dichotomized-Gaussian simulation draws (default: 12345). These draws are made by a self-contained C++ random number generator, not R's own, so \code{set.seed()} has no effect on them -- reproducibility is controlled entirely by this argument. Each neuron in \code{neuron_list} gets its own seed, offset from this one so that neurons don't share a draw sequence.
-#' @return A list containing a data frame of autocorrelation parameter estimates (one row per simulation), a data frame of neuron identifiers (one row per neuron), and the number of simulations run per neuron.
+#' @return A \code{neuronsDG_estimates} object: a list containing a data frame of autocorrelation parameter estimates (one row per simulation), a data frame of neuron identifiers (one row per neuron), and the number of simulations run per neuron. See \code{\link{print.neuronsDG_estimates}}.
 #' @export
+#' @examples
+#' # A well-conditioned example needs more trials/spikes than process.autocorr()'s
+#' # minimal examples, so the dichotomized-Gaussian fit underneath isn't degenerate.
+#' set.seed(42)
+#' make_cell <- function(cell_id, hemi, n_trials = 20, trial_dur = 100, n_spikes = 10) {
+#'   times <- unlist(lapply(
+#'     seq_len(n_trials), function(tr) sort(sample(seq_len(trial_dur), n_spikes))
+#'   ))
+#'   data.frame(
+#'     cell = cell_id, time_in_ms = times,
+#'     trial = rep(seq_len(n_trials), each = n_spikes), hemi = hemi
+#'   )
+#' }
+#' raster_df <- rbind(make_cell(1, "left"), make_cell(2, "right"))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#'
+#' ests <- estimate.autocorr.params(
+#'   neuron_list = neurons, n_trials_per_sim = 10, n_sims_per_neurons = 2, seed = 1
+#' )
+#' ests
 estimate.autocorr.params <- function(
     neuron_list,
     n_trials_per_sim = 300,
@@ -878,10 +1085,22 @@ estimate.autocorr.params <- function(
 
 #' Print an autocorrelation-parameter estimate set
 #'
+#' Print method for the list returned by \code{\link{estimate.autocorr.params}}.
+#'
 #' @param x A \code{neuronsDG_estimates} object, from \code{\link{estimate.autocorr.params}}.
 #' @param ... Unused; present for S3 consistency.
 #' @return \code{x}, invisibly.
 #' @export
+#' @examples
+#' set.seed(42)
+#' times <- unlist(lapply(1:20, function(tr) sort(sample(1:100, 10))))
+#' raster_df <- data.frame(cell = 1, time_in_ms = times, trial = rep(1:20, each = 10))
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#'
+#' ests <- estimate.autocorr.params(
+#'   neuron_list = list(nrn), n_trials_per_sim = 10, n_sims_per_neurons = 2, seed = 1
+#' )
+#' print(ests)
 print.neuronsDG_estimates <- function(x, ...) {
 
     cat("<neuronsDG_estimates>\n")
@@ -907,7 +1126,28 @@ print.neuronsDG_estimates <- function(x, ...) {
 #'    \item{resamples}{data frame with bootstrap resamples of the mean tau for each combination of covariate levels}
 #'    \item{distribution_plot}{ggplot object showing the distribution of mean tau for each combination of covariate levels}
 #'  }
+#' See \code{\link{neuronsDG_analysis-methods}} for its \code{print}/\code{plot} methods.
 #' @export
+#' @examples
+#' set.seed(42)
+#' make_cell <- function(cell_id, hemi, n_trials = 20, trial_dur = 100, n_spikes = 10) {
+#'   times <- unlist(lapply(
+#'     seq_len(n_trials), function(tr) sort(sample(seq_len(trial_dur), n_spikes))
+#'   ))
+#'   data.frame(
+#'     cell = cell_id, time_in_ms = times,
+#'     trial = rep(seq_len(n_trials), each = n_spikes), hemi = hemi
+#'   )
+#' }
+#' raster_df <- rbind(make_cell(1, "left"), make_cell(2, "right"))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#'
+#' ests <- estimate.autocorr.params(
+#'   neuron_list = neurons, n_trials_per_sim = 10, n_sims_per_neurons = 2, seed = 1
+#' )
+#' result <- analyze.autocorr(ests, covariate = "hemi", n_bs = 50)
+#' result
+#' plot(result)
 analyze.autocorr <- function(
     ests,
     covariate,
@@ -1036,11 +1276,37 @@ analyze.autocorr <- function(
 
   }
 
-#' Print an autocorrelation bootstrap analysis
+#' Methods for autocorrelation bootstrap analyses
+#'
+#' \code{print} and \code{plot} methods for the list returned by \code{\link{analyze.autocorr}}. \code{plot.neuronsDG_analysis} simply displays the stored distribution plot.
 #'
 #' @param x A \code{neuronsDG_analysis} object, from \code{\link{analyze.autocorr}}.
 #' @param ... Unused; present for S3 consistency.
-#' @return \code{x}, invisibly.
+#' @return \code{x}, invisibly. \code{plot.neuronsDG_analysis} prints \code{x$distribution_plot} as a side effect.
+#' @name neuronsDG_analysis-methods
+#' @examples
+#' set.seed(42)
+#' make_cell <- function(cell_id, hemi, n_trials = 20, trial_dur = 100, n_spikes = 10) {
+#'   times <- unlist(lapply(
+#'     seq_len(n_trials), function(tr) sort(sample(seq_len(trial_dur), n_spikes))
+#'   ))
+#'   data.frame(
+#'     cell = cell_id, time_in_ms = times,
+#'     trial = rep(seq_len(n_trials), each = n_spikes), hemi = hemi
+#'   )
+#' }
+#' raster_df <- rbind(make_cell(1, "left"), make_cell(2, "right"))
+#' neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
+#'
+#' ests <- estimate.autocorr.params(
+#'   neuron_list = neurons, n_trials_per_sim = 10, n_sims_per_neurons = 2, seed = 1
+#' )
+#' result <- analyze.autocorr(ests, covariate = "hemi", n_bs = 50)
+#' print(result)
+#' plot(result)
+NULL
+
+#' @rdname neuronsDG_analysis-methods
 #' @export
 print.neuronsDG_analysis <- function(x, ...) {
 
@@ -1055,13 +1321,7 @@ print.neuronsDG_analysis <- function(x, ...) {
 
   }
 
-#' Plot an autocorrelation bootstrap analysis
-#'
-#' \code{plot} method for \code{neuronsDG_analysis} objects; displays the stored distribution plot.
-#'
-#' @param x A \code{neuronsDG_analysis} object, from \code{\link{analyze.autocorr}}.
-#' @param ... Unused; present for S3 consistency.
-#' @return \code{x}, invisibly. Prints \code{x$distribution_plot} as a side effect.
+#' @rdname neuronsDG_analysis-methods
 #' @export
 plot.neuronsDG_analysis <- function(x, ...) {
     print(x$distribution_plot)
@@ -1078,6 +1338,15 @@ plot.neuronsDG_analysis <- function(x, ...) {
 #' @param use_raw Logical indicating whether to use raw autocorrelation (true) or standard centered and normalized correlation (false) (default: TRUE).
 #' @return None. Modifies neuron in place.
 #' @export
+#' @examples
+#' raster_df <- data.frame(
+#'   cell       = c(1, 1, 1, 1, 1, 1, 1, 1),
+#'   time_in_ms = c(10, 20, 30, 40, 15, 25, 35, 45),
+#'   trial      = c(1, 1, 1, 1, 2, 2, 2, 2)
+#' )
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fetch.autocorr(nrn)
 compute.autocorr <- function(
     nrn,
     bin_count_action = "sum",
@@ -1102,6 +1371,19 @@ compute.autocorr <- function(
 #' @param max_evals Maximum number of evaluations for fitting exponential decay function (default: 500).
 #' @return None. Modifies neuron in place.
 #' @export
+#' @examples
+#' # Synthetic spikes: 20 one-second trials in 10 ms bins, with spiking probability
+#' # following a slowly varying AR(1) drive (autocorrelation time constant ~45 ms)
+#' set.seed(1)
+#' raster_df <- do.call(rbind, lapply(1:20, function(trial) {
+#'   drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+#'   p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+#'   data.frame(cell = 1, time_in_ms = 10 * which(stats::runif(100) < p_spike), trial = trial)
+#' }))
+#' nrn <- load.rasters.as.neurons(raster_df, bin_size = 10)[["neuron_1"]]
+#' compute.autocorr(nrn)
+#' fit.edf.autocorr(nrn)
+#' fetch.edf.parameters(nrn)
 fit.edf.autocorr <- function(
     nrn,
     A0 = 0.001,
