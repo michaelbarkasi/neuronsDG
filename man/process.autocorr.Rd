@@ -48,11 +48,17 @@ A \code{neuronsDG_autocorr_table} object: a data frame with one row per neuron a
 First estimates autocorrelation of each neuron in the list, then fits an exponential decay function to the estimated autocorrelation, and finally collects and returns summary statistics for each neuron.
 }
 \examples{
-raster_df <- data.frame(
-  cell       = c(1,1,1,1, 1,1,1,1, 2,2,2,2),
-  time_in_ms = c(10,20,30,40, 15,25,35,45, 12,22,32,42),
-  trial      = c(1,1,1,1, 2,2,2,2, 1,1,1,1)
-)
+# Synthetic spikes for two cells: 20 one-second trials each in 10 ms bins, with
+# spiking probability following a slowly varying AR(1) drive (time constant ~45 ms)
+set.seed(1)
+raster_df <- do.call(rbind, lapply(1:2, function(cell) {
+  do.call(rbind, lapply(1:20, function(trial) {
+    drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+    p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+    spikes <- 10 * which(stats::runif(100) < p_spike)
+    data.frame(cell = cell, time_in_ms = spikes, trial = trial)
+  }))
+}))
 neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
 process.autocorr(neurons)
 }

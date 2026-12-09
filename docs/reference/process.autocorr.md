@@ -92,17 +92,23 @@ minimum autocorrelation value. See
 ## Examples
 
 ``` r
-raster_df <- data.frame(
-  cell       = c(1,1,1,1, 1,1,1,1, 2,2,2,2),
-  time_in_ms = c(10,20,30,40, 15,25,35,45, 12,22,32,42),
-  trial      = c(1,1,1,1, 2,2,2,2, 1,1,1,1)
-)
+# Synthetic spikes for two cells: 20 one-second trials each in 10 ms bins, with
+# spiking probability following a slowly varying AR(1) drive (time constant ~45 ms)
+set.seed(1)
+raster_df <- do.call(rbind, lapply(1:2, function(cell) {
+  do.call(rbind, lapply(1:20, function(trial) {
+    drive <- stats::filter(stats::rnorm(100), 0.8, method = "recursive")
+    p_spike <- 0.1 * exp(0.5 * as.numeric(drive))
+    spikes <- 10 * which(stats::runif(100) < p_spike)
+    data.frame(cell = cell, time_in_ms = spikes, trial = trial)
+  }))
+}))
 neurons <- load.rasters.as.neurons(raster_df, bin_size = 10)
 process.autocorr(neurons)
-#>       cell lambda_ms lambda_bin         A      tau bias_term autocorr1
-#> 1 neuron_1 0.1000000   1.000000 0.4613628 1.682201  1.000000  1.461363
-#> 2 neuron_2 0.1333333   1.333333 0.3286061 1.079589  1.777778  2.106384
+#>       cell  lambda_ms lambda_bin          A      tau  bias_term autocorr1
+#> 1 neuron_1 0.01646465  0.1646465 0.09658905 41.56269 0.02710846 0.1236975
+#> 2 neuron_2 0.01398990  0.1398990 0.08464611 44.51790 0.01957173 0.1042178
 #>   max_autocorr mean_autocorr min_autocorr
-#> 1     1.001209      1.000606     1.000003
-#> 2     1.777809      1.777793     1.777778
+#> 1   0.10304249    0.03073183   0.02710846
+#> 2   0.08718812    0.02300118   0.01957173
 ```

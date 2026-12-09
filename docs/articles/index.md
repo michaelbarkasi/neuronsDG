@@ -4,6 +4,8 @@
 
 - [Installation
   instructions](https://michaelbarkasi.github.io/neuronsDG/articles/install.md):
+- [Release
+  Notes](https://michaelbarkasi.github.io/neuronsDG/articles/release_notes.md):
 
 ### Tutorials
 

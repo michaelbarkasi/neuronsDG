@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">neuronsDG</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,7 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Installation</h6></li>
     <li><a class="dropdown-item" href="../articles/install.html">Installation instructions</a></li>
+    <li><a class="dropdown-item" href="../articles/release_notes.html">Release Notes</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
     <li><a class="dropdown-item" href="../articles/tutorial_synchrony_crosscorr.html">Spike synchrony via cross-correlation</a></li>
@@ -359,7 +360,7 @@ autocorrelation.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="../reference/fetch.edf.parameters.html">fetch.edf.parameters</a></span><span class="op">(</span><span class="va">neurons</span><span class="op">[[</span><span class="va">cell_high</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre class="scroll-output"><code><span><span class="co">##           A         tau   bias_term </span></span>
-<span><span class="co">##  0.12690314 69.37772012  0.01105918</span></span></code></pre>
+<span><span class="co">##  0.12690221 69.37805111  0.01105918</span></span></code></pre>
 <p>In this case, the time constant tau is estimated to be 69.4ms and the
 initial autocorrelation <span class="math inline">A</span> is estimated
 to be 0.127.</p>
@@ -372,12 +373,12 @@ results in a data frame.</p>
 <code class="sourceCode R"><span><span class="va">autocor.results.batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/process.autocorr.html">process.autocorr</a></span><span class="op">(</span><span class="va">neurons</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">autocor.results.batch</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre class="scroll-output"><code><span><span class="co">##       cell    lambda_ms  lambda_bin           A      tau    bias_term   autocorr1 max_autocorr mean_autocorr min_autocorr</span></span>
-<span><span class="co">## 1 neuron_1 0.0021196442 0.021196442 0.012310361 37.43632 4.492891e-04 0.012759650  0.009873868  0.0007344238 4.492891e-04</span></span>
-<span><span class="co">## 2 neuron_2 0.0003823936 0.003823936 0.002574664 33.53497 1.462249e-05 0.002589286  0.001925424  0.0000671805 1.462249e-05</span></span>
-<span><span class="co">## 3 neuron_3 0.0036099494 0.036099494 0.021596412 64.56348 1.303173e-03 0.022899585  0.019800771  0.0022174598 1.303173e-03</span></span>
-<span><span class="co">## 4 neuron_4 0.0017867616 0.017867616 0.010522253 47.95608 3.192517e-04 0.010841505  0.008861022  0.0006411112 3.192517e-04</span></span>
-<span><span class="co">## 5 neuron_5 0.0096557914 0.096557914 0.075155978 31.09102 9.323431e-03 0.084479409  0.063808644  0.0107283990 9.323431e-03</span></span>
-<span><span class="co">## 6 neuron_6 0.0087146980 0.087146980 0.045516247 38.10554 7.594596e-03 0.053110843  0.042604825  0.0086703283 7.594596e-03</span></span></code></pre>
+<span><span class="co">## 1 neuron_1 0.0021196442 0.021196442 0.012295804 37.48226 4.492891e-04 0.012745093  0.009865805  7.344848e-04 4.492891e-04</span></span>
+<span><span class="co">## 2 neuron_2 0.0003823936 0.003823936 0.002569082 33.61250 1.462249e-05 0.002583704  0.001922593  6.720678e-05 1.462249e-05</span></span>
+<span><span class="co">## 3 neuron_3 0.0036099494 0.036099494 0.021586920 64.59377 1.303173e-03 0.022890094  0.019793984  2.217521e-03 1.303173e-03</span></span>
+<span><span class="co">## 4 neuron_4 0.0017867616 0.017867616 0.010508371 48.02263 3.192517e-04 0.010827622  0.008852218  6.411807e-04 3.192517e-04</span></span>
+<span><span class="co">## 5 neuron_5 0.0096557914 0.096557914 0.075140245 31.09866 9.323431e-03 0.084463675  0.063801542  1.072851e-02 9.323431e-03</span></span>
+<span><span class="co">## 6 neuron_6 0.0087146980 0.087146980 0.045498821 38.11893 7.594596e-03 0.053093417  0.042594649  8.670346e-03 7.594596e-03</span></span></code></pre>
 <h2>
 Estimating network time constants
 </h2>
@@ -579,12 +580,12 @@ practice, 1000 or more simulations should be run.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">autocor.ests</span><span class="op">$</span><span class="va">estimates</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre class="scroll-output"><code><span><span class="co">##    lambda_ms lambda_bin           A      tau    bias_term  autocorr1 max_autocorr mean_autocorr min_autocorr</span></span>
-<span><span class="co">## 1 0.02081690 0.02081690 0.011682738 37.62410 0.0004333434 0.01211608  0.009389357  0.0007054876 0.0004333434</span></span>
-<span><span class="co">## 2 0.02204225 0.02204225 0.013172298 37.07094 0.0004858609 0.01365816  0.010543806  0.0007875670 0.0004858609</span></span>
-<span><span class="co">## 3 0.02145070 0.02145070 0.012132618 36.40765 0.0004601327 0.01259275  0.009678795  0.0007323529 0.0004601327</span></span>
-<span><span class="co">## 4 0.02342254 0.02342254 0.012961803 42.88474 0.0005486152 0.01351042  0.010814473  0.0008986655 0.0005486152</span></span>
-<span><span class="co">## 5 0.02309859 0.02309859 0.013475187 43.40920 0.0005335449 0.01400873  0.011236117  0.0009024497 0.0005335449</span></span>
-<span><span class="co">## 6 0.01801408 0.01801408 0.009906633 32.73303 0.0003245072 0.01023114  0.007623255  0.0005211449 0.0003245072</span></span></code></pre>
+<span><span class="co">## 1 0.02081690 0.02081690 0.011682799 37.62391 0.0004333434 0.01211614  0.009389392  0.0007054875 0.0004333434</span></span>
+<span><span class="co">## 2 0.02204225 0.02204225 0.013171917 37.07168 0.0004858609 0.01365778  0.010543570  0.0007875651 0.0004858609</span></span>
+<span><span class="co">## 3 0.02145070 0.02145070 0.012132576 36.40777 0.0004601327 0.01259271  0.009678772  0.0007323531 0.0004601327</span></span>
+<span><span class="co">## 4 0.02342254 0.02342254 0.012954610 42.92178 0.0005486152 0.01350323  0.010810841  0.0008988100 0.0005486152</span></span>
+<span><span class="co">## 5 0.02309859 0.02309859 0.013474101 43.41281 0.0005335449 0.01400765  0.011235459  0.0009024543 0.0005335449</span></span>
+<span><span class="co">## 6 0.01801408 0.01801408 0.009906076 32.73505 0.0003245072 0.01023058  0.007622982  0.0005211480 0.0003245072</span></span></code></pre>
 <p>With the simulations run, the final step is to estimate the network
 time constant for covariates of interest. The function <a href="../reference/analyze.autocorr.html">analyze.autocorr()</a> does
 this by bootstrapping over the tau values obtained from the simulations.
@@ -606,12 +607,12 @@ simulation.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">autocor.results.bootstraps</span><span class="op">$</span><span class="va">resamples</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre class="scroll-output"><code><span><span class="co">##   LH_CBA/J RH_CBA/J</span></span>
-<span><span class="co">## 1 53.37849 57.93641</span></span>
-<span><span class="co">## 2 51.86931 66.33116</span></span>
-<span><span class="co">## 3 54.52058 61.49864</span></span>
-<span><span class="co">## 4 51.45689 62.96174</span></span>
-<span><span class="co">## 5 51.92582 55.56604</span></span>
-<span><span class="co">## 6 53.18690 60.44672</span></span></code></pre>
+<span><span class="co">## 1 53.36256 57.87105</span></span>
+<span><span class="co">## 2 51.89658 66.32987</span></span>
+<span><span class="co">## 3 54.54792 61.52053</span></span>
+<span><span class="co">## 4 51.50707 62.95960</span></span>
+<span><span class="co">## 5 52.02354 55.60380</span></span>
+<span><span class="co">## 6 53.37633 60.40379</span></span></code></pre>
 <p>The second is <strong>distribution_plot</strong>, a ggplot2 object
 visualizing the bootstrap distributions of tau for each covariate.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">

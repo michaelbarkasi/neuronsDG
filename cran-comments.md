@@ -1,13 +1,25 @@
-## Resubmission (1.0.1)
+## Resubmission (1.0.2)
 
-This update fixes the installation failure reported on the CRAN check
-results page (r-devel-linux-x86_64-fedora-clang, r-devel-linux-x86_64-fedora-gcc,
-r-release-macos-x86_64, r-oldrel-macos-x86_64, and the M1mac additional
-issue). RcppEigen 0.5.x ships Eigen 5, which removed `Eigen::all`; the six
-uses in src/neuron.cpp now use `Eigen::indexing::all`, which compiles under
-both Eigen 5 and Eigen 3.4 (contributed by Dirk Eddelbuettel). The redundant
-`#include <Rcpp.h>` before `#include <RcppEigen.h>` was also removed, and an
-out-of-bounds row index in an internal helper was corrected.
+This update fixes the 'Additional issues' (OpenBLAS and valgrind) reported
+for 1.0.1 on the CRAN check results page.
+
+Both had the same cause: `neuron::fit_autocorrelation()` in src/neuron.cpp
+read the member `bias_term` (to set the optimizer's penalty scale) before
+assigning it, and the `neuron` constructor left it uninitialised. On a freshly
+constructed object the model fit therefore depended on whatever happened to be
+in that memory. That is what valgrind reported (the uninitialised value
+created in the Rcpp-exposed `neuron` constructor and propagating into NLopt),
+and it is why the OpenBLAS check run got a different, degenerate fit that
+later failed in a test with "matrix seems negative semi-definite". `bias_term`
+is now assigned before use, and all scalar members of `neuron` are
+default-initialised.
+
+The examples for seven functions that fit this model now use richer
+synthetic spike data, since the previous few-spike examples were too small
+for a meaningful fit.
+
+The remaining valgrind reports in the logs do not involve this package's code
+(R's own lazy-load decompression, and long-double arithmetic inside Boost.Math).
 
 ## R CMD check results
 
@@ -32,9 +44,7 @@ out-of-bounds row index in an internal helper was corrected.
 
 ## Test environments
 
-* local macOS (aarch64-apple-darwin), R 4.5.2, checked against RcppEigen
-  0.5.0.1-1 (Eigen 5.0.1); also compiled against RcppEigen 0.3.4.0.2
-  (Eigen 3.4.0)
+* local macOS (aarch64-apple-darwin), R 4.5.2, RcppEigen 0.5.0.1-1 (Eigen 5.0.1)
 
 ## Downstream dependencies
 

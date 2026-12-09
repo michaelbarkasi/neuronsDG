@@ -3,6 +3,10 @@
 # test-vignette-tau-est-DG.R and test-vignette-tau-est-kilosort.R for the full-fidelity (slow)
 # replays using the tutorials' actual parameters.
 #
+# 1.0.2: pinned values re-captured after fixing neuron::fit_autocorrelation()'s read of an
+# uninitialised bias_term (it was used before being set), which had made these fits depend on
+# leftover memory contents -- one real source of the cross-platform differences noted below.
+#
 # estimate.autocorr.params() previously crashed on exactly this kind of call
 # (realistic multi-neuron data, default bin size) with "max_lag must be less
 # than or equal to the trial length" -- a units-conversion bug across
@@ -78,12 +82,12 @@ test_that("estimate.autocorr.params() matches pinned regression values", {
   )
 
   # First simulation of each of the 3 neurons (rows 1, 6, 11)
-  expect_equal(ests$estimates$A[1],   0.0172710816, tolerance = 1e-5)
-  expect_equal(ests$estimates$tau[1], 41.6892651244, tolerance = 1e-2)
-  expect_equal(ests$estimates$A[6],   0.0040958268, tolerance = 1e-5)
-  expect_equal(ests$estimates$tau[6], 37.0979091081, tolerance = 1e-2)
-  expect_equal(ests$estimates$A[11],  0.0191032390, tolerance = 1e-5)
-  expect_equal(ests$estimates$tau[11], 58.4879648201, tolerance = 1e-2)
+  expect_equal(ests$estimates$A[1],   0.0172698587, tolerance = 1e-5)
+  expect_equal(ests$estimates$tau[1], 41.6922831074, tolerance = 1e-2)
+  expect_equal(ests$estimates$A[6],   0.0045159495, tolerance = 1e-5)
+  expect_equal(ests$estimates$tau[6], 38.1258154924, tolerance = 1e-2)
+  expect_equal(ests$estimates$A[11],  0.0198366236, tolerance = 1e-5)
+  expect_equal(ests$estimates$tau[11], 56.2208210925, tolerance = 1e-2)
 })
 
 test_that("estimate.autocorr.params() is deterministic given the same seed, and differs otherwise", {
@@ -140,8 +144,8 @@ test_that("analyze.autocorr() bootstraps tau by covariate and matches pinned val
   expect_named(result, c("resamples", "distribution_plot"))
   expect_equal(colnames(result$resamples), c("LH", "RH"))
   expect_equal(nrow(result$resamples), 100)
-  expect_equal(result$resamples$LH[1], 41.3102831924, tolerance = 1e-2)
-  expect_equal(result$resamples$RH[1], 43.7148102970, tolerance = 1e-2)
+  expect_equal(result$resamples$LH[1], 41.3122823647, tolerance = 1e-2)
+  expect_equal(result$resamples$RH[1], 41.9352521160, tolerance = 1e-2)
   expect_s3_class(result$distribution_plot, "ggplot")
 })
 

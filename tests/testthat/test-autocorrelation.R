@@ -3,6 +3,10 @@
 # vignettes/tutorial_tau_est_DG.Rmd) with set.seed(12345), bin_size = 10.0, on
 # the current package build. They pin CURRENT behavior, not a certified
 # ground truth.
+#
+# 1.0.2: pinned values re-captured after fixing neuron::fit_autocorrelation()'s read of an
+# uninitialised bias_term (it was used before being set), which had made these fits depend on
+# leftover memory contents -- one real source of the cross-platform differences noted below.
 
 test_that("compute.autocorr() + fit.edf.autocorr() match pinned values for the high-autocorrelation demo cell", {
   # fit.edf.autocorr()'s NLopt fit on real, noisy spike data is not bit-reproducible
@@ -18,8 +22,8 @@ test_that("compute.autocorr() + fit.edf.autocorr() match pinned values for the h
   fit.edf.autocorr(cell_high)
   edf <- fetch.edf.parameters(cell_high)
 
-  expect_equal(unname(edf["A"]), 0.1269031385, tolerance = 1e-5)
-  expect_equal(unname(edf["tau"]), 69.3777201221, tolerance = 1e-3)
+  expect_equal(unname(edf["A"]), 0.1269022103, tolerance = 1e-5)
+  expect_equal(unname(edf["tau"]), 69.3780511073, tolerance = 1e-3)
   expect_equal(unname(edf["bias_term"]), 0.0110591807, tolerance = 1e-6)
 
   autocorr <- fetch.autocorr(cell_high)
@@ -42,8 +46,8 @@ test_that("compute.autocorr() + fit.edf.autocorr() match pinned values for the l
   fit.edf.autocorr(cell_low)
   edf <- fetch.edf.parameters(cell_low)
 
-  expect_equal(unname(edf["A"]), 0.0123107279, tolerance = 1e-5)
-  expect_equal(unname(edf["tau"]), 37.4334419605, tolerance = 1e-3)
+  expect_equal(unname(edf["A"]), 0.0122986532, tolerance = 1e-5)
+  expect_equal(unname(edf["tau"]), 37.4701090547, tolerance = 1e-3)
   expect_equal(unname(edf["bias_term"]), 0.0004492891, tolerance = 1e-6)
 })
 
@@ -84,12 +88,12 @@ test_that("process.autocorr() matches pinned per-neuron values and expected shap
   )
 
   row16 <- result[result$cell == "neuron_16", ]
-  expect_equal(row16$tau, 69.3777286065, tolerance = 1e-3)
-  expect_equal(row16$A, 0.1269031299, tolerance = 1e-5)
+  expect_equal(row16$tau, 69.3786759148, tolerance = 1e-3)
+  expect_equal(row16$A, 0.1269012846, tolerance = 1e-5)
 
   row1 <- result[result$cell == "neuron_1", ]
-  expect_equal(row1$tau, 37.4363218591, tolerance = 1e-3)
-  expect_equal(row1$A, 0.0123103612, tolerance = 1e-5)
+  expect_equal(row1$tau, 37.4822594187, tolerance = 1e-3)
+  expect_equal(row1$A, 0.0122958040, tolerance = 1e-5)
 })
 
 test_that("process.autocorr() uses a shared max_lag across the whole neuron list by default", {

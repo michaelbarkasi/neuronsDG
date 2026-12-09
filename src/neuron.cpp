@@ -1408,8 +1408,12 @@ void neuron::fit_autocorrelation() {
     // Grab initial parameters
     std::vector<double> x = {A0, tau0};
     size_t n = x.size();
-    
-    // Set penalty multiple 
+
+    // Set bias term (must come before the penalty-multiple computation below, which uses it)
+    bias_term = lambda * t_per_bin;
+    bias_term = bias_term * bias_term;
+
+    // Set penalty multiple
     int max_lag = autocorr.size();
     double sum_err0_sq = 0.0;
     for (int i = 1; i < max_lag; i++) {
@@ -1420,11 +1424,7 @@ void neuron::fit_autocorrelation() {
       sum_err0_sq += err0 * err0;
     }
     double mse0 = sum_err0_sq/(double)(max_lag - 1.0);
-    
-    // Set bias term
-    bias_term = lambda * t_per_bin;
-    bias_term = bias_term * bias_term;
-    
+
     // When A is 1.0 and tau is 10.0, want p1 + p2 = mse0 * penalty_weight
     const double penalty_weight = 0.25;
     penalty_multiple = (mse0 * penalty_weight)/(1.0/(A0 * A0) + 1.0/(tau0 * tau0));

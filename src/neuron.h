@@ -239,10 +239,10 @@ class neuron {
     // Data fields
     MatrixXd trial_data;                          // NxM matrix of doubles, rows as recording times (in "unit_time"), columns as trials, data values in "unit_data"
     MatrixXd spike_raster;                        // Nx2 matrix, each row one spike, columns as time (in "unit_time") and trial number
-    double lambda;                                // Mean value of neuron, in "unit_data" per "unit_time"
-    double lambda_bin;                            // Mean value of neuron, in "unit_data" per bin
-    double spike_sd;                              // Standard deviation of "unit_data" (presumably spike counts) across trials
-    double spike_sd_bin;                          // Standard deviation of "unit_data" (presumably spike counts) across trials, in time units of bin
+    double lambda = 0.0;                          // Mean value of neuron, in "unit_data" per "unit_time"
+    double lambda_bin = 0.0;                      // Mean value of neuron, in "unit_data" per bin
+    double spike_sd = 0.0;                        // Standard deviation of "unit_data" (presumably spike counts) across trials
+    double spike_sd_bin = 0.0;                    // Standard deviation of "unit_data" (presumably spike counts) across trials, in time units of bin
     
     // Analysis fields
     VectorXd autocorr;                            // Estimated (observed) autocorrelation of trial_data
@@ -252,11 +252,11 @@ class neuron {
     double ctol = 1e-7;                           // Convergence tolerance when fitting EDF to autocorrelation
     double A0 = 0.1;                              // Initial amplitude of EDF model of autocorrelation 
     double tau0 = 10.0;                           // Initial time constant of EDF model of autocorrelation
-    double A;                                     // Fitted amplitude of EDF model of autocorrelation
-    double tau;                                   // Fitted time constant of EDF model of autocorrelation
-    double bias_term;                             // Bias term for EDF model of autocorrelation
-    double penalty_multiple;                      // For scaling boundary penalty terms when fitting EDF model of autocorrelation
-    double gamma;                                 // Threshold for dichotomized Gaussian simulation (in time units of bin)
+    double A = 0.0;                               // Fitted amplitude of EDF model of autocorrelation
+    double tau = 0.0;                             // Fitted time constant of EDF model of autocorrelation
+    double bias_term = 0.0;                       // Bias term for EDF model of autocorrelation
+    double penalty_multiple = 0.0;                // For scaling boundary penalty terms when fitting EDF model of autocorrelation
+    double gamma = 0.0;                           // Threshold for dichotomized Gaussian simulation (in time units of bin)
     
     // Functions *********************************
     
