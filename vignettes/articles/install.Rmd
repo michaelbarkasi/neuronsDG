@@ -1,25 +1,38 @@
 ---
 title: "Installation instructions"
 author: "Michael Barkasi"
-date: "November 6, 2026 (v1.0)"
+date: "December 10, 2026 (v1.0.2)"
 ---
 
 ## Installing the package
+
+neuronsDG is available on [CRAN](https://cran.r-project.org/package=neuronsDG). Install it from R with:
 
 ```{r, eval = FALSE}
 install.packages("neuronsDG")
 ```
 
-**Note:** neuronsDG is not yet an accepted CRAN package. Until it is, the command above
-will not work; install from source instead, as described below.
+This also installs the R packages neuronsDG depends on (see [Dependency licenses](license.html)).
+
+## Optional: Python and NumPy for Kilosort4 data
+
+<span class = "function">import.kilo4</span> reads Kilosort4's `.npy` output files through
+[reticulate](https://rstudio.github.io/reticulate/), so it needs a working Python installation
+with the `numpy` module. Nothing else in the package uses Python. If you don't already have one,
+you can set it up from R with:
+
+```{r, eval = FALSE}
+reticulate::install_miniconda()
+reticulate::py_install("numpy")
+```
 
 ## Installing from source
 
-For contributors, or until the package is accepted on CRAN:
+To install the development version, or to contribute:
 
 1. Clone and `cd` into this git repo
 2. Make `build_install.sh` executable by running `chmod +x build_install.sh` in bash terminal
-3. In terminal, run `./build_install.sh` to build and install the package
+3. In terminal, run `./build_install.sh` to install any missing R dependencies, then build, check, and install the package
 4. To ensure a clean start, run:
 
 ```bash
@@ -29,9 +42,12 @@ rm -f neuronsDG_*.tar.gz
 ./build_install.sh
 ```
 
+Building from source requires a C++ compiler (on macOS, the Xcode command line tools; on Windows, [Rtools](https://cran.r-project.org/bin/windows/Rtools/)).
+
 ## Build documentation
 
-In R, run:
+Help pages are generated from the roxygen comments in `R/`, so edit those rather than the files
+in `man/`. In R, run:
 
 ```{r, eval = FALSE}
 devtools::document()

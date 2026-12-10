@@ -1,32 +1,65 @@
 ---
 title: "Dependency licenses"
 author: "Michael Barkasi"
-date: "November 6, 2026 (v1.0)"
+date: "December 10, 2026 (v1.0.2)"
 ---
 
-This package uses code from the following packages, which are distributed under the licenses listed below.
+neuronsDG is distributed under the GNU General Public License v3.0. It uses code from the packages below, which are distributed under the licenses listed. The first group is required and is installed automatically with neuronsDG. The second group is optional: it is used only by the package's tests, its tutorials, or to build its documentation.
 
-<h1> Rcpp </h1>
+neuronsDG also uses the base R packages methods, stats, utils, graphics, and tools, which are part of R itself (GNU General Public License v2.0 or later; https://www.r-project.org/).
+
+# Required packages
+
+## Rcpp
 
 by: Dirk Eddelbuettel, Romain Francois, JJ Allaire, Kevin Ushey, Qiang Kou, Nathan Russell, Iñaki Ucar, Doug Bates, and John Chambers
 
-https://cran.r-project.org/web/packages/Rcpp/index.html  
+Used for: the interface between R and the package's C++ code.
+
+https://cran.r-project.org/web/packages/Rcpp/index.html
 https://github.com/RcppCore/Rcpp/tree/master
 
-GNU General Public License v2.0  
-https://github.com/RcppCore/Rcpp/blob/master/LICENSE  
+GNU General Public License v2.0 or later
+https://github.com/RcppCore/Rcpp/blob/master/LICENSE
 https://github.com/RcppCore/Rcpp/blob/0905d92e0046de5f171d4fde752d97e8733738be/LICENSE
 
-<h1> Boost / BH </h1>
+## RcppEigen
 
-Copyright Beman Dawes, David Abrahams, 1998-2005.  
+by: Doug Bates, Dirk Eddelbuettel, Romain Francois, and Yixuan Qiu
+
+Used for: providing the Eigen headers (below) to the package's C++ code.
+
+https://cran.r-project.org/web/packages/RcppEigen/index.html
+https://github.com/RcppCore/RcppEigen
+
+GNU General Public License v2.0 or later
+https://github.com/RcppCore/RcppEigen/blob/master/LICENSE
+
+## Eigen
+
+The Eigen project was started by Benoît Jacob (founder) and Gaël Guennebaud (guru). Many other people have since contributed their talents to help make Eigen successful.
+
+Used for: matrix and vector operations in the package's C++ code (via RcppEigen).
+
+https://eigen.tuxfamily.org/
+https://gitlab.com/libeigen/eigen
+
+MPL2 (Mozilla Public License)
+https://www.mozilla.org/en-US/MPL/2.0/FAQ/
+
+## Boost / BH
+
+Copyright Beman Dawes, David Abrahams, 1998-2005.
 Copyright Rene Rivera 2004-2007.
 
-https://www.boost.org/  
-https://github.com/boostorg
+Used for: normal distributions, Owen's T function, and random number generation in the package's C++ code (Boost headers provided by the BH package).
 
-Boost license 1.0  
-https://www.boost.org/LICENSE_1_0.txt  
+https://www.boost.org/
+https://github.com/boostorg
+https://cran.r-project.org/web/packages/BH/index.html
+
+Boost license 1.0
+https://www.boost.org/LICENSE_1_0.txt
 https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt
 
 "Boost Software License - Version 1.0 - August 17th, 2003
@@ -53,55 +86,48 @@ FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE."
 
-<h1> Eigen </h1>
+## nloptr
 
-The Eigen project was started by Benoît Jacob (founder) and Gaël Guennebaud (guru). Many other people have since contributed their talents to help make Eigen successful.
+by: Jelmer Ypma, Steven G. Johnson, and Aymeric Stamm
 
-https://eigen.tuxfamily.org/  
-https://gitlab.com/libeigen/eigen
+Used for: providing the NLopt library (below) to the package's C++ code.
 
-MPL2 (Mozilla Public License)  
-https://www.mozilla.org/en-US/MPL/2.0/FAQ/
+https://cran.r-project.org/web/packages/nloptr/index.html
+https://github.com/astamm/nloptr
 
-<h1> nlopt </h1>
+GNU Lesser General Public License (LGPL) v3.0 or later
+https://www.gnu.org/licenses/lgpl-3.0.html
 
-Steven G. Johnson  
-The NLopt nonlinear-optimization package 
+## NLopt
 
-http://github.com/stevengj/nlopt  
+Steven G. Johnson
+The NLopt nonlinear-optimization package
+
+Used for: fitting the autocorrelation model (L-BFGS optimization, via nloptr).
+
+http://github.com/stevengj/nlopt
 https://nlopt.readthedocs.io/en/latest/
 
-GNU Lesser General Public License (LGPL)  
+GNU Lesser General Public License (LGPL)
 https://nlopt.readthedocs.io/en/latest/NLopt_License_and_Copyright/
 
-<h1> ggplot2 </h1>
+## ggplot2
 
 by: ggplot2 core developer team
 
-https://ggplot2.tidyverse.org/
+Used for: all of the package's plots.
 
-The MIT license  
+https://ggplot2.tidyverse.org/
 https://github.com/tidyverse/ggplot2
 
-<h1> MASS </h1> 
+The MIT license
+https://github.com/tidyverse/ggplot2/blob/main/LICENSE.md
 
-by: Brian Ripley, Bill Venables, Douglas M. Bates, Kurt Hornik (partial port ca 1998), Albrecht Gebhardt (partial port ca 1998), and David Firth (support functions for polr)
-
-http://www.stats.ox.ac.uk/pub/MASS4/
-
-GNU General Public License v2.0 / v3.0
-
-<h1> mvtnorm </h1>
-
-by: Alan Genz, Frank Bretz, Tetsuhisa Miwa, Xuefei Mi, Friedrich Leisch, Fabian Scheipl, Bjoern Bornkamp, Martin Maechler, and Torsten Hothorn
-
-http://mvtnorm.R-forge.R-project.org
-
-GNU General Public License v2.0
-
-<h1> R.matlab </h1>
+## R.matlab
 
 by: Henrik Bengtsson, Andy Jacobson, and Jason Riedy
+
+Used for: reading MATLAB `.mat` files (version 5 format) when importing Kilosort4 data.
 
 https://cran.r-project.org/web/packages/R.matlab/index.html
 https://github.com/HenrikBengtsson/R.matlab
@@ -109,9 +135,11 @@ https://github.com/HenrikBengtsson/R.matlab
 GNU Lesser General Public License (LGPL) v2.1 or later
 https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 
-<h1> hdf5r </h1>
+## hdf5r
 
 by: Holger Hoefling and Mario Annau
+
+Used for: reading MATLAB `.mat` files (version 7.3, HDF5-based format) when importing Kilosort4 data.
 
 https://cran.r-project.org/web/packages/hdf5r/index.html
 https://github.com/hhoeflin/hdf5r
@@ -119,12 +147,86 @@ https://github.com/hhoeflin/hdf5r
 Apache License 2.0
 https://www.apache.org/licenses/LICENSE-2.0
 
-<h1> reticulate </h1>
+## reticulate
 
 by: Tomasz Kalinowski, Kevin Ushey, JJ Allaire, Yuan Tang, and other contributors (Posit/RStudio)
+
+Used for: calling Python's NumPy (below) to read Kilosort4 `.npy` files.
 
 https://cran.r-project.org/web/packages/reticulate/index.html
 https://github.com/rstudio/reticulate
 
 Apache License 2.0
 https://www.apache.org/licenses/LICENSE-2.0
+
+# Optional packages
+
+## NumPy
+
+by: the NumPy Developers
+
+Used for: reading Kilosort4 `.npy` files in <span class = "function">import.kilo4</span> (Python module, called via reticulate; needed only for that function).
+
+https://numpy.org/
+https://github.com/numpy/numpy
+
+BSD 3-Clause License
+https://github.com/numpy/numpy/blob/main/LICENSE.txt
+
+## testthat
+
+by: Hadley Wickham
+
+Used for: the package's test suite.
+
+https://testthat.r-lib.org/
+https://github.com/r-lib/testthat
+
+The MIT license
+https://github.com/r-lib/testthat/blob/main/LICENSE.md
+
+## Matrix
+
+by: Douglas Bates, Martin Maechler, and Mikael Jagan
+
+Used for: tests only, as a reference implementation (<span class = "function">Matrix::nearPD</span>) to check the package's own C++ version.
+
+https://cran.r-project.org/web/packages/Matrix/index.html
+https://codeberg.org/jaganmn/Matrix
+
+GNU General Public License v2.0 or later
+
+## mvtnorm
+
+by: Alan Genz, Frank Bretz, Tetsuhisa Miwa, Xuefei Mi, Friedrich Leisch, Fabian Scheipl, Bjoern Bornkamp, Martin Maechler, and Torsten Hothorn
+
+Used for: tests only, as a reference implementation (<span class = "function">mvtnorm::pmvnorm</span>) to check the package's own C++ version.
+
+https://cran.r-project.org/web/packages/mvtnorm/index.html
+https://codeberg.org/thothorn/mvtnorm
+
+GNU General Public License v2.0
+
+## MASS
+
+by: Brian Ripley, Bill Venables, Douglas M. Bates, Kurt Hornik (partial port ca 1998), Albrecht Gebhardt (partial port ca 1998), and David Firth (support functions for polr)
+
+Used for: simulating correlated Gaussian data (<span class = "function">MASS::mvrnorm</span>) in the dichotomized Gaussian tutorial.
+
+http://www.stats.ox.ac.uk/pub/MASS4/
+
+GNU General Public License v2.0 / v3.0
+
+## knitr, rmarkdown, devtools, and pkgdown
+
+by: Yihui Xie, JJ Allaire, Hadley Wickham, Jennifer Bryan, and other contributors (Posit/RStudio)
+
+Used for: building the tutorials and this website (not needed to use the package).
+
+https://yihui.org/knitr/
+https://pkgs.rstudio.com/rmarkdown/
+https://devtools.r-lib.org/
+https://pkgdown.r-lib.org/
+
+knitr: GNU General Public License
+rmarkdown, devtools, pkgdown: The MIT license

@@ -82,7 +82,8 @@
                         <h4 data-toc-skip class="author">Michael
 Barkasi</h4>
             
-            <h4 data-toc-skip class="date">November 6, 2026 (v1.0)</h4>
+            <h4 data-toc-skip class="date">December 10, 2026
+(v1.0.2)</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/michaelbarkasi/neuronsDG/blob/HEAD/vignettes/articles/license.Rmd" class="external-link"><code>vignettes/articles/license.Rmd</code></a></small>
       <div class="d-none name"><code>license.Rmd</code></div>
@@ -90,22 +91,60 @@ Barkasi</h4>
 
     
     
-<p>This package uses code from the following packages, which are
-distributed under the licenses listed below.</p>
-<h1>
-Rcpp
-</h1>
+<p>neuronsDG is distributed under the GNU General Public License v3.0.
+It uses code from the packages below, which are distributed under the
+licenses listed. The first group is required and is installed
+automatically with neuronsDG. The second group is optional: it is used
+only by the package’s tests, its tutorials, or to build its
+documentation.</p>
+<p>neuronsDG also uses the base R packages methods, stats, utils,
+graphics, and tools, which are part of R itself (GNU General Public
+License v2.0 or later; <a href="https://www.r-project.org/" class="external-link uri">https://www.r-project.org/</a>).</p>
+<div class="section level2">
+<h2 id="required-packages">Required packages<a class="anchor" aria-label="anchor" href="#required-packages"></a>
+</h2>
+<div class="section level3">
+<h3 id="rcpp">Rcpp<a class="anchor" aria-label="anchor" href="#rcpp"></a>
+</h3>
 <p>by: Dirk Eddelbuettel, Romain Francois, JJ Allaire, Kevin Ushey,
 Qiang Kou, Nathan Russell, Iñaki Ucar, Doug Bates, and John Chambers</p>
-<p><a href="https://cran.r-project.org/web/packages/Rcpp/index.html" class="external-link uri">https://cran.r-project.org/web/packages/Rcpp/index.html</a><br><a href="https://github.com/RcppCore/Rcpp/tree/master" class="external-link uri">https://github.com/RcppCore/Rcpp/tree/master</a></p>
-<p>GNU General Public License v2.0<br><a href="https://github.com/RcppCore/Rcpp/blob/master/LICENSE" class="external-link uri">https://github.com/RcppCore/Rcpp/blob/master/LICENSE</a><br><a href="https://github.com/RcppCore/Rcpp/blob/0905d92e0046de5f171d4fde752d97e8733738be/LICENSE" class="external-link uri">https://github.com/RcppCore/Rcpp/blob/0905d92e0046de5f171d4fde752d97e8733738be/LICENSE</a></p>
-<h1>
-Boost / BH
-</h1>
-<p>Copyright Beman Dawes, David Abrahams, 1998-2005.<br>
-Copyright Rene Rivera 2004-2007.</p>
-<p><a href="https://www.boost.org/" class="external-link uri">https://www.boost.org/</a><br><a href="https://github.com/boostorg" class="external-link uri">https://github.com/boostorg</a></p>
-<p>Boost license 1.0<br><a href="https://www.boost.org/LICENSE_1_0.txt" class="external-link uri">https://www.boost.org/LICENSE_1_0.txt</a><br><a href="https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt" class="external-link uri">https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt</a></p>
+<p>Used for: the interface between R and the package’s C++ code.</p>
+<p><a href="https://cran.r-project.org/web/packages/Rcpp/index.html" class="external-link uri">https://cran.r-project.org/web/packages/Rcpp/index.html</a>
+<a href="https://github.com/RcppCore/Rcpp/tree/master" class="external-link uri">https://github.com/RcppCore/Rcpp/tree/master</a></p>
+<p>GNU General Public License v2.0 or later <a href="https://github.com/RcppCore/Rcpp/blob/master/LICENSE" class="external-link uri">https://github.com/RcppCore/Rcpp/blob/master/LICENSE</a> <a href="https://github.com/RcppCore/Rcpp/blob/0905d92e0046de5f171d4fde752d97e8733738be/LICENSE" class="external-link uri">https://github.com/RcppCore/Rcpp/blob/0905d92e0046de5f171d4fde752d97e8733738be/LICENSE</a></p>
+</div>
+<div class="section level3">
+<h3 id="rcppeigen">RcppEigen<a class="anchor" aria-label="anchor" href="#rcppeigen"></a>
+</h3>
+<p>by: Doug Bates, Dirk Eddelbuettel, Romain Francois, and Yixuan
+Qiu</p>
+<p>Used for: providing the Eigen headers (below) to the package’s C++
+code.</p>
+<p><a href="https://cran.r-project.org/web/packages/RcppEigen/index.html" class="external-link uri">https://cran.r-project.org/web/packages/RcppEigen/index.html</a>
+<a href="https://github.com/RcppCore/RcppEigen" class="external-link uri">https://github.com/RcppCore/RcppEigen</a></p>
+<p>GNU General Public License v2.0 or later <a href="https://github.com/RcppCore/RcppEigen/blob/master/LICENSE" class="external-link uri">https://github.com/RcppCore/RcppEigen/blob/master/LICENSE</a></p>
+</div>
+<div class="section level3">
+<h3 id="eigen">Eigen<a class="anchor" aria-label="anchor" href="#eigen"></a>
+</h3>
+<p>The Eigen project was started by Benoît Jacob (founder) and Gaël
+Guennebaud (guru). Many other people have since contributed their
+talents to help make Eigen successful.</p>
+<p>Used for: matrix and vector operations in the package’s C++ code (via
+RcppEigen).</p>
+<p><a href="https://eigen.tuxfamily.org/" class="external-link uri">https://eigen.tuxfamily.org/</a> <a href="https://gitlab.com/libeigen/eigen" class="external-link uri">https://gitlab.com/libeigen/eigen</a></p>
+<p>MPL2 (Mozilla Public License) <a href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/" class="external-link uri">https://www.mozilla.org/en-US/MPL/2.0/FAQ/</a></p>
+</div>
+<div class="section level3">
+<h3 id="boost-bh">Boost / BH<a class="anchor" aria-label="anchor" href="#boost-bh"></a>
+</h3>
+<p>Copyright Beman Dawes, David Abrahams, 1998-2005. Copyright Rene
+Rivera 2004-2007.</p>
+<p>Used for: normal distributions, Owen’s T function, and random number
+generation in the package’s C++ code (Boost headers provided by the BH
+package).</p>
+<p><a href="https://www.boost.org/" class="external-link uri">https://www.boost.org/</a> <a href="https://github.com/boostorg" class="external-link uri">https://github.com/boostorg</a> <a href="https://cran.r-project.org/web/packages/BH/index.html" class="external-link uri">https://cran.r-project.org/web/packages/BH/index.html</a></p>
+<p>Boost license 1.0 <a href="https://www.boost.org/LICENSE_1_0.txt" class="external-link uri">https://www.boost.org/LICENSE_1_0.txt</a> <a href="https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt" class="external-link uri">https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt</a></p>
 <p>“Boost Software License - Version 1.0 - August 17th, 2003</p>
 <p>Permission is hereby granted, free of charge, to any person or
 organization obtaining a copy of the software and accompanying
@@ -128,65 +167,131 @@ DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY,
 WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.”</p>
-<h1>
-Eigen
-</h1>
-<p>The Eigen project was started by Benoît Jacob (founder) and Gaël
-Guennebaud (guru). Many other people have since contributed their
-talents to help make Eigen successful.</p>
-<p><a href="https://eigen.tuxfamily.org/" class="external-link uri">https://eigen.tuxfamily.org/</a><br><a href="https://gitlab.com/libeigen/eigen" class="external-link uri">https://gitlab.com/libeigen/eigen</a></p>
-<p>MPL2 (Mozilla Public License)<br><a href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/" class="external-link uri">https://www.mozilla.org/en-US/MPL/2.0/FAQ/</a></p>
-<h1>
-nlopt
-</h1>
-<p>Steven G. Johnson<br>
-The NLopt nonlinear-optimization package</p>
-<p><a href="http://github.com/stevengj/nlopt" class="external-link uri">http://github.com/stevengj/nlopt</a><br><a href="https://nlopt.readthedocs.io/en/latest/" class="external-link uri">https://nlopt.readthedocs.io/en/latest/</a></p>
-<p>GNU Lesser General Public License (LGPL)<br><a href="https://nlopt.readthedocs.io/en/latest/NLopt_License_and_Copyright/" class="external-link uri">https://nlopt.readthedocs.io/en/latest/NLopt_License_and_Copyright/</a></p>
-<h1>
-ggplot2
-</h1>
+</div>
+<div class="section level3">
+<h3 id="nloptr">nloptr<a class="anchor" aria-label="anchor" href="#nloptr"></a>
+</h3>
+<p>by: Jelmer Ypma, Steven G. Johnson, and Aymeric Stamm</p>
+<p>Used for: providing the NLopt library (below) to the package’s C++
+code.</p>
+<p><a href="https://cran.r-project.org/web/packages/nloptr/index.html" class="external-link uri">https://cran.r-project.org/web/packages/nloptr/index.html</a>
+<a href="https://github.com/astamm/nloptr" class="external-link uri">https://github.com/astamm/nloptr</a></p>
+<p>GNU Lesser General Public License (LGPL) v3.0 or later <a href="https://www.gnu.org/licenses/lgpl-3.0.html" class="external-link uri">https://www.gnu.org/licenses/lgpl-3.0.html</a></p>
+</div>
+<div class="section level3">
+<h3 id="nlopt">NLopt<a class="anchor" aria-label="anchor" href="#nlopt"></a>
+</h3>
+<p>Steven G. Johnson The NLopt nonlinear-optimization package</p>
+<p>Used for: fitting the autocorrelation model (L-BFGS optimization, via
+nloptr).</p>
+<p><a href="http://github.com/stevengj/nlopt" class="external-link uri">http://github.com/stevengj/nlopt</a> <a href="https://nlopt.readthedocs.io/en/latest/" class="external-link uri">https://nlopt.readthedocs.io/en/latest/</a></p>
+<p>GNU Lesser General Public License (LGPL) <a href="https://nlopt.readthedocs.io/en/latest/NLopt_License_and_Copyright/" class="external-link uri">https://nlopt.readthedocs.io/en/latest/NLopt_License_and_Copyright/</a></p>
+</div>
+<div class="section level3">
+<h3 id="ggplot2">ggplot2<a class="anchor" aria-label="anchor" href="#ggplot2"></a>
+</h3>
 <p>by: ggplot2 core developer team</p>
-<p><a href="https://ggplot2.tidyverse.org/" class="external-link uri">https://ggplot2.tidyverse.org/</a></p>
-<p>The MIT license<br><a href="https://github.com/tidyverse/ggplot2" class="external-link uri">https://github.com/tidyverse/ggplot2</a></p>
-<h1>
-MASS
-</h1>
-<p>by: Brian Ripley, Bill Venables, Douglas M. Bates, Kurt Hornik
-(partial port ca 1998), Albrecht Gebhardt (partial port ca 1998), and
-David Firth (support functions for polr)</p>
-<p><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link uri">http://www.stats.ox.ac.uk/pub/MASS4/</a></p>
-<p>GNU General Public License v2.0 / v3.0</p>
-<h1>
-mvtnorm
-</h1>
-<p>by: Alan Genz, Frank Bretz, Tetsuhisa Miwa, Xuefei Mi, Friedrich
-Leisch, Fabian Scheipl, Bjoern Bornkamp, Martin Maechler, and Torsten
-Hothorn</p>
-<p><a href="http://mvtnorm.R-forge.R-project.org" class="external-link uri">http://mvtnorm.R-forge.R-project.org</a></p>
-<p>GNU General Public License v2.0</p>
-<h1>
-R.matlab
-</h1>
+<p>Used for: all of the package’s plots.</p>
+<p><a href="https://ggplot2.tidyverse.org/" class="external-link uri">https://ggplot2.tidyverse.org/</a> <a href="https://github.com/tidyverse/ggplot2" class="external-link uri">https://github.com/tidyverse/ggplot2</a></p>
+<p>The MIT license <a href="https://github.com/tidyverse/ggplot2/blob/main/LICENSE.md" class="external-link uri">https://github.com/tidyverse/ggplot2/blob/main/LICENSE.md</a></p>
+</div>
+<div class="section level3">
+<h3 id="r-matlab">R.matlab<a class="anchor" aria-label="anchor" href="#r-matlab"></a>
+</h3>
 <p>by: Henrik Bengtsson, Andy Jacobson, and Jason Riedy</p>
+<p>Used for: reading MATLAB <code>.mat</code> files (version 5 format)
+when importing Kilosort4 data.</p>
 <p><a href="https://cran.r-project.org/web/packages/R.matlab/index.html" class="external-link uri">https://cran.r-project.org/web/packages/R.matlab/index.html</a>
 <a href="https://github.com/HenrikBengtsson/R.matlab" class="external-link uri">https://github.com/HenrikBengtsson/R.matlab</a></p>
 <p>GNU Lesser General Public License (LGPL) v2.1 or later <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" class="external-link uri">https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</a></p>
-<h1>
-hdf5r
-</h1>
+</div>
+<div class="section level3">
+<h3 id="hdf5r">hdf5r<a class="anchor" aria-label="anchor" href="#hdf5r"></a>
+</h3>
 <p>by: Holger Hoefling and Mario Annau</p>
+<p>Used for: reading MATLAB <code>.mat</code> files (version 7.3,
+HDF5-based format) when importing Kilosort4 data.</p>
 <p><a href="https://cran.r-project.org/web/packages/hdf5r/index.html" class="external-link uri">https://cran.r-project.org/web/packages/hdf5r/index.html</a>
 <a href="https://github.com/hhoeflin/hdf5r" class="external-link uri">https://github.com/hhoeflin/hdf5r</a></p>
 <p>Apache License 2.0 <a href="https://www.apache.org/licenses/LICENSE-2.0" class="external-link uri">https://www.apache.org/licenses/LICENSE-2.0</a></p>
-<h1>
-reticulate
-</h1>
+</div>
+<div class="section level3">
+<h3 id="reticulate">reticulate<a class="anchor" aria-label="anchor" href="#reticulate"></a>
+</h3>
 <p>by: Tomasz Kalinowski, Kevin Ushey, JJ Allaire, Yuan Tang, and other
 contributors (Posit/RStudio)</p>
+<p>Used for: calling Python’s NumPy (below) to read Kilosort4
+<code>.npy</code> files.</p>
 <p><a href="https://cran.r-project.org/web/packages/reticulate/index.html" class="external-link uri">https://cran.r-project.org/web/packages/reticulate/index.html</a>
 <a href="https://github.com/rstudio/reticulate" class="external-link uri">https://github.com/rstudio/reticulate</a></p>
 <p>Apache License 2.0 <a href="https://www.apache.org/licenses/LICENSE-2.0" class="external-link uri">https://www.apache.org/licenses/LICENSE-2.0</a></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="optional-packages">Optional packages<a class="anchor" aria-label="anchor" href="#optional-packages"></a>
+</h2>
+<div class="section level3">
+<h3 id="numpy">NumPy<a class="anchor" aria-label="anchor" href="#numpy"></a>
+</h3>
+<p>by: the NumPy Developers</p>
+<p>Used for: reading Kilosort4 <code>.npy</code> files in <span class="function">import.kilo4</span> (Python module, called via
+reticulate; needed only for that function).</p>
+<p><a href="https://numpy.org/" class="external-link uri">https://numpy.org/</a> <a href="https://github.com/numpy/numpy" class="external-link uri">https://github.com/numpy/numpy</a></p>
+<p>BSD 3-Clause License <a href="https://github.com/numpy/numpy/blob/main/LICENSE.txt" class="external-link uri">https://github.com/numpy/numpy/blob/main/LICENSE.txt</a></p>
+</div>
+<div class="section level3">
+<h3 id="testthat">testthat<a class="anchor" aria-label="anchor" href="#testthat"></a>
+</h3>
+<p>by: Hadley Wickham</p>
+<p>Used for: the package’s test suite.</p>
+<p><a href="https://testthat.r-lib.org/" class="external-link uri">https://testthat.r-lib.org/</a> <a href="https://github.com/r-lib/testthat" class="external-link uri">https://github.com/r-lib/testthat</a></p>
+<p>The MIT license <a href="https://github.com/r-lib/testthat/blob/main/LICENSE.md" class="external-link uri">https://github.com/r-lib/testthat/blob/main/LICENSE.md</a></p>
+</div>
+<div class="section level3">
+<h3 id="matrix">Matrix<a class="anchor" aria-label="anchor" href="#matrix"></a>
+</h3>
+<p>by: Douglas Bates, Martin Maechler, and Mikael Jagan</p>
+<p>Used for: tests only, as a reference implementation (<span class="function">Matrix::nearPD</span>) to check the package’s own C++
+version.</p>
+<p><a href="https://cran.r-project.org/web/packages/Matrix/index.html" class="external-link uri">https://cran.r-project.org/web/packages/Matrix/index.html</a>
+<a href="https://codeberg.org/jaganmn/Matrix" class="external-link uri">https://codeberg.org/jaganmn/Matrix</a></p>
+<p>GNU General Public License v2.0 or later</p>
+</div>
+<div class="section level3">
+<h3 id="mvtnorm">mvtnorm<a class="anchor" aria-label="anchor" href="#mvtnorm"></a>
+</h3>
+<p>by: Alan Genz, Frank Bretz, Tetsuhisa Miwa, Xuefei Mi, Friedrich
+Leisch, Fabian Scheipl, Bjoern Bornkamp, Martin Maechler, and Torsten
+Hothorn</p>
+<p>Used for: tests only, as a reference implementation (<span class="function">mvtnorm::pmvnorm</span>) to check the package’s own C++
+version.</p>
+<p><a href="https://cran.r-project.org/web/packages/mvtnorm/index.html" class="external-link uri">https://cran.r-project.org/web/packages/mvtnorm/index.html</a>
+<a href="https://codeberg.org/thothorn/mvtnorm" class="external-link uri">https://codeberg.org/thothorn/mvtnorm</a></p>
+<p>GNU General Public License v2.0</p>
+</div>
+<div class="section level3">
+<h3 id="mass">MASS<a class="anchor" aria-label="anchor" href="#mass"></a>
+</h3>
+<p>by: Brian Ripley, Bill Venables, Douglas M. Bates, Kurt Hornik
+(partial port ca 1998), Albrecht Gebhardt (partial port ca 1998), and
+David Firth (support functions for polr)</p>
+<p>Used for: simulating correlated Gaussian data (<span class="function">MASS::mvrnorm</span>) in the dichotomized Gaussian
+tutorial.</p>
+<p><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link uri">http://www.stats.ox.ac.uk/pub/MASS4/</a></p>
+<p>GNU General Public License v2.0 / v3.0</p>
+</div>
+<div class="section level3">
+<h3 id="knitr-rmarkdown-devtools-and-pkgdown">knitr, rmarkdown, devtools, and pkgdown<a class="anchor" aria-label="anchor" href="#knitr-rmarkdown-devtools-and-pkgdown"></a>
+</h3>
+<p>by: Yihui Xie, JJ Allaire, Hadley Wickham, Jennifer Bryan, and other
+contributors (Posit/RStudio)</p>
+<p>Used for: building the tutorials and this website (not needed to use
+the package).</p>
+<p><a href="https://yihui.org/knitr/" class="external-link uri">https://yihui.org/knitr/</a> <a href="https://pkgs.rstudio.com/rmarkdown/" class="external-link uri">https://pkgs.rstudio.com/rmarkdown/</a> <a href="https://devtools.r-lib.org/" class="external-link uri">https://devtools.r-lib.org/</a> <a href="https://pkgdown.r-lib.org/" class="external-link uri">https://pkgdown.r-lib.org/</a></p>
+<p>knitr: GNU General Public License rmarkdown, devtools, pkgdown: The
+MIT license</p>
+</div>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

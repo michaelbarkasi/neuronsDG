@@ -1,37 +1,19 @@
-# https://stackoverflow.com/a/38928678
+# Installs any missing R packages needed to build, check, and install neuronsDG from source
+# (run by build_install.sh). Keep in step with DESCRIPTION's Imports, LinkingTo, and Suggests.
 
-load_libs <- function(bundle = "neuronsDG") {
-  if (length(bundle) == 1L && bundle == "neuronsDG") {
-    packages <- c(
-      "Rcpp",
-      "RcppEigen",
-      "MASS",
-      "BH",
-      "ggplot2",
-      "roxygen2",
-      "shiny",
-      "shinyjs"
-    )
-  }
+packages <- c(
+  # Imports / LinkingTo
+  "Rcpp", "RcppEigen", "BH", "nloptr", "ggplot2", "R.matlab", "hdf5r", "reticulate",
+  # Suggests (tests)
+  "testthat", "mvtnorm", "Matrix", "MASS",
+  # Build tools
+  "roxygen2"
+)
 
-  installed_check <- match(packages, utils::installed.packages()[, 1])
+to_be_installed <- setdiff(packages, rownames(utils::installed.packages()))
 
-  to_be_installed <- packages[is.na(installed_check)]
-
-  if (length(to_be_installed) > 0L) {
-    utils::install.packages(to_be_installed,
-      repos = "http://cran.wustl.edu"
-    )
-  } else {
-    print("All required packages already installed")
-  }
-
-  for (package in packages) {
-    suppressPackageStartupMessages(
-      library(package, character.only = TRUE, quietly = TRUE)
-    )
-  }
-
+if (length(to_be_installed) > 0L) {
+  utils::install.packages(to_be_installed, repos = "https://cloud.r-project.org")
+} else {
+  message("All required packages already installed")
 }
-
-load_libs("neuronsDG")
